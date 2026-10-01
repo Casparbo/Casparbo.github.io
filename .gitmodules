@@ -1,0 +1,3 @@
+[submodule "SocraticGPT"]
+	path = SocraticGPT
+	url = https://github.com/Casparbo/SocraticGPT
