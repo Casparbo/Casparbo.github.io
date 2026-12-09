@@ -9,7 +9,9 @@ function Main() {
 	const [messages, setMessages] = React.useState([]);
 	return (
 		<>
-		<ChatHistory messages={messages}/>
+		<div id="chat-history">
+			<ChatHistory messages={messages}/>
+		</div>
 		<PromptInput addPrompt={(msg) => setMessages([...messages, new ChatMessage(msg, true)])}/>
 		</>
 	);
