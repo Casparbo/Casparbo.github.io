@@ -102,6 +102,7 @@ main {
     border: 2px solid var(--background-color);
     border-radius: 8px;
     font-size: var(--fontsize);
+    font-family: mspace;
   }
 
   input:hover {
