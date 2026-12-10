@@ -102,19 +102,43 @@ main {
     font-size: var(--fontsize);
   }
 
-  input {
+  #prompt-menu {
     position: absolute;
     bottom: 0;
     right: 0;
-    background-color: var(--background-color);
-    color: var(--foreground-color);
-    border: 2px solid var(--background-color);
-    border-radius: 8px;
-    font-size: var(--fontsize);
-    font-family: mspace;
-  }
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
 
-  input:hover {
-    background-color: var(--highlight-color);
+    * {
+      background-color: var(--background-color);
+      color: var(--foreground-color);
+      border: 2px solid var(--background-color);
+      border-radius: 8px;
+      font-size: var(--fontsize);
+      font-family: mspace;
+      padding: 1px 4px 1px 4px;
+      opacity: 0.66;
+      flex-grow: 0;
+    }
+
+    input:hover {
+      background-color: var(--highlight-color);
+    }
+
+    menu {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      opacity: 1;
+
+      button {
+        color: var(--foreground-color);
+      }
+
+      button:hover {
+        background-color: var(--highlight-color);
+      }
+    }
   }
 }
