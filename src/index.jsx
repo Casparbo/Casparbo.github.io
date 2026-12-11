@@ -129,13 +129,14 @@ function PromptInput({addPrompt, model, setModel}) {
 				}
 			}} value={prompt}></textarea>
 			<div id="prompt-menu">
-				{showModels && <menu onMouseLeave={() => setShowModels(false)}>
-					{models.map((m, i) => <button key={i} onClick={(event) => {
+				{showModels && <menu>
+					{models.map((m, i) => <button class={m.name === model.name ? "current" : ""} key={i} onClick={(event) => {
 						event.preventDefault();
 						setModel(models[i]);
+						setShowModels(false);
 					}}>{m.name}</button>)}
 				</menu>}
-				{!showModels && <label onMouseOver={() => setShowModels(true)}>{model.name}</label>}
+				{!showModels && <label onClick={() => setShowModels(true)}>{model.name}</label>}
 				<input type="submit" value="Submit"/>
 			</div>
 		</form>
