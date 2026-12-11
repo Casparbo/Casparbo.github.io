@@ -1,0 +1,50 @@
+{
+	"test": "Alexandria is working!",
+	"hello": "Hello. My name is Boris. Welcome to my website.",
+	"links": {
+		"text": "Here are links to my socials:",
+		"links": {
+			"LinkedIn": "https://www.linkedin.com/in/boris-caspary-206579233",
+			"Github": "https://github.com/Casparbo",
+			"Instagram": "https://instagram.com/boris.caspary"
+		}
+	},
+	"projects": "Feel free to ask me about my personal projects. I have made a grocery shopping app, an image editing tool and of course this website.",
+	"shopping": {
+		"text": "I am developing this shopping app both as a means to learn Flutter and in order to organize my shopping.\nIt is not very complex and it is not finished, but it works and I use it regularly.",
+		"links": {
+			"Github": "https://github.com/Casparbo/ShoppingApp"
+		},
+		"img": [
+			"content/ShoppingApp.jpeg"
+		]
+	},
+	"website": {
+		"text": "I created this website. It went through multiple iterations:\nAt the beginning, I was just copy-pasting bootstrap elements and filling them with React. The result was slow and quite ugly.\nEventually I removed all of that and just had a static page with only HTML and CSS. this version was fast and pretty, but not very exciting.\nThis current version is obviously inspired by LLM-chatbots. It's fun and I get to show off what I have learned about frontend web development.",
+		"links": {
+			"Github": "https://github.com/Casparbo/Casparbo.github.io"
+		}
+	},
+	"image": {
+		"text": "After watching this youtube video I was inspired to create a filter that reduces the dynamic range in fotos and videos. This does not exactly emulate the analog look, but it recreates an aspect of analog photography that I find very pretty.\nI used pythons opencv library for the image manipulation and moviepy to apply the same to videos.",
+		"links": {
+			"Video": "https://www.youtube.com/watch?v=EwTUM9cFeSo",
+			"Github": "https://github.com/Casparbo/Analoguifier"
+		},
+		"img": [
+			"content/analog_before.jpg",
+			"content/analog_after.jpg"
+		]
+	},
+	"music": "I have been playing the electric guitar since I was a teenager. Eventually I started writing songs. If you're interested, I can tell you about my former band.",
+	"band": {
+		"text": "I used to play the guitar in a local rock band called 300 YEN. There I contributed to writing, arrangement, recording and live performance of original music. Some of this music is available on digital streaming services!",
+		"links": {
+			"Site": "https://ffm.bio/xdkz5ll",
+			"Social Media": "https://www.instagram.com/300yen_official/"
+		},
+		"img": [
+			"content/band.jpeg"
+		]
+	}
+}

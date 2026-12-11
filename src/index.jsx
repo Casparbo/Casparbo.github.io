@@ -1,6 +1,12 @@
 class ChatMessage {
 	constructor(text, isPrompt=false) {
-		this.text = text;
+		if (text instanceof Object) {
+			this.text = text.text;
+			this.links = text.links;
+			this.img = text.img
+		} else {
+			this.text = text;
+		}
 		this.isPrompt = isPrompt;
 	}
 }
@@ -15,7 +21,7 @@ class Chatbot {
 	}
 }
 
-class Socrates extends Chatbot{
+class Socrates extends Chatbot {
 	constructor() {
 		super("Socrates");
 		this.contextRequired = true;
@@ -34,6 +40,26 @@ class Socrates extends Chatbot{
 	}
 }
 
+class Alexandria extends Chatbot {
+	constructor() {
+		super("Alexandria");
+		this.responses = {};
+
+		fetch("content/alexandria.json")
+			.then((response) => response.json())
+			.then((data) => this.responses = data);
+	}
+
+	generateResponse(prompt) {
+		let response = this.responses[prompt.toLowerCase()];
+
+		if(response === undefined)
+			return super.generateResponse(prompt);
+		else
+			return response;
+	}
+}
+
 function Main() {
 	const [messages, setMessages] = React.useState([]);
 	const [model, setModel] = React.useState(new Chatbot("Pretender"));
@@ -41,10 +67,11 @@ function Main() {
 	async function addPrompt(prompt) {
 		response = model.generateResponse(prompt);
 		promptMessage = new ChatMessage(prompt, true);
-		responseMessage = new ChatMessage("", false);
+		responseMessage = new ChatMessage(response, false);
+		responseText = responseMessage.text;
 
-		for (var i = 0; i <= response.length; i++) {
-			responseMessage.text = response.slice(0, i);
+		for (var i = 0; i <= responseText.length; i++) {
+			responseMessage.text = responseText.slice(0, i);
 			setMessages([...messages, promptMessage, responseMessage]);
 			container = document.querySelector("#chat-history");
 			container.scrollTop = container.scrollHeight;
@@ -70,9 +97,9 @@ function ChatHistory({messages}) {
 	return messages.map((msg, id) => {
 		c = msg.isPrompt ? "prompt" : "";
 		return <p className={c} key={id}>
-				{msg.text.split("\n").map((par, jd) => {
-					return <React.Fragment key={jd}>{par}<br /></React.Fragment>;
-				})}
+				{msg.text.split("\n").map((par, jd) => <React.Fragment key={jd}>{par}<br/></React.Fragment>)}
+				{msg.links && Object.keys(msg.links).map((key) => <React.Fragment key={key}><a href={msg.links[key]}>{key}</a><br/></React.Fragment>)}
+				{msg.img && msg.img.map((img) => <img src={img} alt="There should be an image here"/>)}
 			</p>
 	});
 }
@@ -87,7 +114,7 @@ function PromptInput({addPrompt, model, setModel}) {
 		}
 	};
 
-	const models = [new Chatbot("Pretender"), new Socrates()];
+	const models = [new Chatbot("Pretender"), new Socrates(), new Alexandria()];
 
 	return (
 		<form onSubmit={(event) => {
@@ -103,7 +130,10 @@ function PromptInput({addPrompt, model, setModel}) {
 			}} value={prompt}></textarea>
 			<div id="prompt-menu">
 				{showModels && <menu onMouseLeave={() => setShowModels(false)}>
-					{models.map((m, i) => <button key={i} onClick={() => setModel(models[i])}>{m.name}</button>)}
+					{models.map((m, i) => <button key={i} onClick={(event) => {
+						event.preventDefault();
+						setModel(models[i]);
+					}}>{m.name}</button>)}
 				</menu>}
 				{!showModels && <label onMouseOver={() => setShowModels(true)}>{model.name}</label>}
 				<input type="submit" value="Submit"/>
