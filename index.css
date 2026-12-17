@@ -122,7 +122,6 @@ main {
       font-size: var(--fontsize);
       font-family: mspace;
       padding: 1px 4px 1px 4px;
-      opacity: 0.66;
       flex-grow: 0;
     }
 
@@ -135,7 +134,6 @@ main {
       flex-direction: column;
       margin: 0;
       padding: 0;
-      opacity: 1;
       border: none;
 
       button {
@@ -147,7 +145,7 @@ main {
       }
 
       button.current {
-        text-decoration: underline;
+        border: solid 2px var(--highlight-color);
       }
     }
   }

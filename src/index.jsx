@@ -130,7 +130,7 @@ function PromptInput({addPrompt, model, setModel}) {
 			}} value={prompt}></textarea>
 			<div id="prompt-menu">
 				{showModels && <menu>
-					{models.map((m, i) => <button class={m.name === model.name ? "current" : ""} key={i} onClick={(event) => {
+					{models.map((m, i) => <button className={m.name === model.name ? "current" : ""} key={i} onClick={(event) => {
 						event.preventDefault();
 						setModel(models[i]);
 						setShowModels(false);
